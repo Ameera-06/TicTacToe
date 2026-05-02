@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Gradient background */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: #fff;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    aspect-ratio: 1/1;
+}
+
+.cell {
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 8vw, 3rem);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cell:active {
+    transform: scale(0.95);
+}
+
+/* 🔥 WIN HIGHLIGHT */
+.cell.win {
+    background: #22c55e;
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+.status {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Restart button */
+#restartBtn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #f59e0b;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup {
+    background: #111;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.popup h2 {
+    margin-bottom: 10px;
+}
+
+.popup button {
+    padding: 10px 20px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
